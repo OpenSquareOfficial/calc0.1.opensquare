@@ -33,7 +33,8 @@
   --sec-lbl: #ff6b6b;
   --radius-body: 24px;
   --radius-btn: 7px;
-  --shadow-btn: 0 3px 0 rgba(0, 0, 0, 0.55), 0 4px 6px rgba(0, 0, 0, 0.3);
+  --shadow-btn: 0 3px 0 rgba(0, 0, 0, 0.55),
+                0 4px 6px rgba(0, 0, 0, 0.3);
 }
 
 *,
@@ -48,7 +49,11 @@ html,
 body {
   min-height: 100%;
   background-color: var(--bg-page);
-  background-image: radial-gradient(circle at 50% 0%, #24272c 0%, #111214 65%);
+  background-image: radial-gradient(
+    circle at 50% 0%,
+    #24272c 0%,
+    #111214 65%
+  );
   font-family: "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   color: #f4f5f7;
   -webkit-font-smoothing: antialiased;
@@ -63,23 +68,38 @@ body {
   padding: 10px;
 }
 
-/* Physical Calculator Chassis */
+/* =========================================================
+   PHYSICAL CALCULATOR CHASSIS
+   ========================================================= */
+
 .calculator {
   width: 100%;
   max-width: 370px;
-  background: linear-gradient(170deg, var(--body-top) 0%, #191a1d 55%, var(--body-bottom) 100%);
+
+  background: linear-gradient(
+    170deg,
+    var(--body-top) 0%,
+    #191a1d 55%,
+    var(--body-bottom) 100%
+  );
+
   border: 1px solid var(--body-border);
   border-radius: var(--radius-body);
   padding: 16px 14px 14px;
+
   box-shadow:
     0 24px 48px rgba(0, 0, 0, 0.65),
     0 0 0 1px rgba(255, 255, 255, 0.04) inset,
     0 2px 0 rgba(255, 255, 255, 0.08) inset;
+
   user-select: none;
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Header */
+/* =========================================================
+   HEADER
+   ========================================================= */
+
 .calc-header {
   display: flex;
   align-items: flex-start;
@@ -91,22 +111,15 @@ body {
 .brand-block {
   display: flex;
   flex-direction: column;
-  gap: 1px;
+  gap: 4px;
 }
+
+/* Company Name */
 
 .brand-row {
   display: flex;
   align-items: center;
   gap: 7px;
-}
-
-.brand-mark {
-  width: 11px;
-  height: 11px;
-  border: 2.2px solid var(--accent-red);
-  border-radius: 2px;
-  display: inline-block;
-  flex-shrink: 0;
 }
 
 .brand-name {
@@ -118,14 +131,34 @@ body {
   line-height: 1.1;
 }
 
+/* Calculator Product Logo + Version */
+
+.product-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding-left: 1px;
+}
+
+.brand-logo {
+  width: 23px;
+  height: 23px;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+  border-radius: 4px;
+}
+
 .product-name {
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   color: var(--accent-red);
   text-transform: uppercase;
-  padding-left: 18px;
+  line-height: 1;
 }
+
+/* Header Controls */
 
 .header-controls {
   display: flex;
@@ -140,11 +173,17 @@ body {
   border: 1px solid #3c4047;
   background: #1b1d21;
   color: #cfd4dc;
+
   display: inline-flex;
   align-items: center;
   justify-content: center;
+
   cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+
+  transition:
+    background 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease;
 }
 
 .mini-ctrl:hover {
@@ -161,6 +200,8 @@ body {
   display: none;
 }
 
+/* Solar Panel */
+
 .solar-strip {
   display: grid;
   grid-template-columns: repeat(4, 14px);
@@ -169,38 +210,56 @@ body {
   overflow: hidden;
   border: 1px solid #34373c;
   background: #231919;
+
   box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.7);
 }
 
 .solar-strip span {
   border-right: 1px solid rgba(255, 255, 255, 0.06);
-  background: linear-gradient(180deg, #322424 0%, #1c1414 100%);
+
+  background: linear-gradient(
+    180deg,
+    #322424 0%,
+    #1c1414 100%
+  );
 }
 
 .solar-strip span:last-child {
   border-right: none;
 }
 
-/* Display Bezel & LCD */
+/* =========================================================
+   DISPLAY BEZEL & LCD
+   ========================================================= */
+
 .display-bezel {
   background: var(--lcd-bezel);
   padding: 6px;
   border-radius: 12px;
   margin-bottom: 14px;
+
   box-shadow:
     inset 0 2px 6px rgba(0, 0, 0, 0.9),
     0 1px 0 rgba(255, 255, 255, 0.07);
 }
 
 .lcd-screen {
-  background: linear-gradient(180deg, var(--lcd-bg) 0%, var(--lcd-bg-bottom) 100%);
+  background: linear-gradient(
+    180deg,
+    var(--lcd-bg) 0%,
+    var(--lcd-bg-bottom) 100%
+  );
+
   border-radius: 7px;
   padding: 8px 11px 9px;
   min-height: 92px;
+
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+
   color: var(--lcd-ink);
+
   box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.14);
   overflow: hidden;
 }
@@ -209,6 +268,7 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+
   font-size: 0.64rem;
   font-weight: 800;
   letter-spacing: 0.06em;
@@ -225,7 +285,10 @@ body {
   padding: 1px 4px;
   border-radius: 2px;
   color: rgba(18, 20, 23, 0.22);
-  transition: color 0.12s ease, background-color 0.12s ease;
+
+  transition:
+    color 0.12s ease,
+    background-color 0.12s ease;
 }
 
 .indicator.ind-active {
@@ -249,11 +312,14 @@ body {
   font-size: 0.92rem;
   font-weight: 600;
   color: #2c3137;
+
   min-height: 22px;
   line-height: 1.3;
+
   white-space: nowrap;
   overflow-x: auto;
   overflow-y: hidden;
+
   scrollbar-width: thin;
   text-align: left;
   padding-bottom: 2px;
@@ -273,11 +339,14 @@ body {
   font-size: 1.85rem;
   font-weight: 700;
   color: var(--lcd-ink);
+
   text-align: right;
   line-height: 1.15;
+
   white-space: nowrap;
   overflow-x: auto;
   overflow-y: hidden;
+
   scrollbar-width: none;
 }
 
@@ -290,7 +359,10 @@ body {
   font-size: 1.3rem;
 }
 
-/* Keypads */
+/* =========================================================
+   KEYPADS
+   ========================================================= */
+
 .keypad-sci {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
@@ -304,19 +376,31 @@ body {
   gap: 8px 6px;
 }
 
-/* Base Button Styling */
+/* =========================================================
+   BASE BUTTON STYLING
+   ========================================================= */
+
 .btn {
   position: relative;
   border: none;
   border-radius: var(--radius-btn);
+
   cursor: pointer;
+
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+
   font-family: inherit;
+
   box-shadow: var(--shadow-btn);
-  transition: transform 0.06s ease, box-shadow 0.06s ease, filter 0.12s ease;
+
+  transition:
+    transform 0.06s ease,
+    box-shadow 0.06s ease,
+    filter 0.12s ease;
+
   touch-action: manipulation;
 }
 
@@ -346,13 +430,24 @@ body {
   pointer-events: none;
 }
 
-/* Scientific Keys */
+/* =========================================================
+   SCIENTIFIC KEYS
+   ========================================================= */
+
 .btn-sci,
 .btn-func {
   min-height: 41px;
-  background: linear-gradient(180deg, var(--key-sci-top) 0%, var(--key-sci-bottom) 100%);
+
+  background: linear-gradient(
+    180deg,
+    var(--key-sci-top) 0%,
+    var(--key-sci-bottom) 100%
+  );
+
   color: var(--key-sci-ink);
+
   border-top: 1px solid rgba(255, 255, 255, 0.12);
+
   font-size: 0.78rem;
   font-weight: 600;
 }
@@ -362,23 +457,42 @@ body {
   filter: brightness(1.12);
 }
 
-/* SHIFT Button */
+/* =========================================================
+   SHIFT BUTTON
+   ========================================================= */
+
 .btn-shift {
   min-height: 41px;
-  background: linear-gradient(180deg, #b91c1c 0%, #7f1d1d 100%);
+
+  background: linear-gradient(
+    180deg,
+    #b91c1c 0%,
+    #7f1d1d 100%
+  );
+
   color: #ffffff;
+
   border-top: 1px solid rgba(255, 255, 255, 0.28);
+
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.04em;
 }
 
 .btn-shift.shift-active {
-  background: linear-gradient(180deg, #ff3b3b 0%, var(--accent-red) 100%);
-  box-shadow: 0 0 12px var(--accent-red-glow), var(--shadow-btn);
+  background: linear-gradient(
+    180deg,
+    #ff3b3b 0%,
+    var(--accent-red) 100%
+  );
+
+  box-shadow:
+    0 0 12px var(--accent-red-glow),
+    var(--shadow-btn);
 }
 
-/* SHIFT Highlight State on Secondary Labels */
+/* SHIFT Highlight State */
+
 .calculator.shift-mode .sec-lbl {
   color: #ffffff;
   text-shadow: 0 0 6px var(--accent-red);
@@ -390,12 +504,23 @@ body {
   border-top-color: rgba(255, 92, 92, 0.45);
 }
 
-/* Numeric Keys */
+/* =========================================================
+   NUMERIC KEYS
+   ========================================================= */
+
 .btn-num {
   min-height: 48px;
-  background: linear-gradient(180deg, var(--key-num-top) 0%, var(--key-num-bottom) 100%);
+
+  background: linear-gradient(
+    180deg,
+    var(--key-num-top) 0%,
+    var(--key-num-bottom) 100%
+  );
+
   color: var(--key-num-ink);
+
   border-top: 1px solid rgba(255, 255, 255, 0.9);
+
   font-size: 1.18rem;
   font-weight: 700;
 }
@@ -413,12 +538,23 @@ body {
   color: var(--accent-red);
 }
 
-/* Operators */
+/* =========================================================
+   OPERATORS
+   ========================================================= */
+
 .btn-op {
   min-height: 48px;
-  background: linear-gradient(180deg, var(--key-op-top) 0%, var(--key-op-bottom) 100%);
+
+  background: linear-gradient(
+    180deg,
+    var(--key-op-top) 0%,
+    var(--key-op-bottom) 100%
+  );
+
   color: #ffffff;
+
   border-top: 1px solid rgba(255, 255, 255, 0.14);
+
   font-size: 1.28rem;
   font-weight: 600;
 }
@@ -427,13 +563,24 @@ body {
   filter: brightness(1.12);
 }
 
-/* DEL & AC (Red Accents) */
+/* =========================================================
+   DELETE & ALL CLEAR
+   ========================================================= */
+
 .btn-del,
 .btn-ac {
   min-height: 48px;
-  background: linear-gradient(180deg, var(--accent-red) 0%, var(--accent-red-dark) 100%);
+
+  background: linear-gradient(
+    180deg,
+    var(--accent-red) 0%,
+    var(--accent-red-dark) 100%
+  );
+
   color: #ffffff;
+
   border-top: 1px solid rgba(255, 255, 255, 0.25);
+
   font-size: 0.85rem;
   font-weight: 800;
   letter-spacing: 0.04em;
@@ -444,30 +591,56 @@ body {
   filter: brightness(1.1);
 }
 
-/* Ans & Equals */
+/* =========================================================
+   ANSWER & EQUALS
+   ========================================================= */
+
 .btn-ans {
   min-height: 48px;
-  background: linear-gradient(180deg, #e2e5ea 0%, #c8ced6 100%);
+
+  background: linear-gradient(
+    180deg,
+    #e2e5ea 0%,
+    #c8ced6 100%
+  );
+
   color: #121417;
+
   border-top: 1px solid rgba(255, 255, 255, 0.8);
+
   font-size: 0.84rem;
   font-weight: 800;
 }
 
 .btn-eq {
   min-height: 48px;
-  background: linear-gradient(180deg, #1f2126 0%, #0d0e11 100%);
+
+  background: linear-gradient(
+    180deg,
+    #1f2126 0%,
+    #0d0e11 100%
+  );
+
   color: #ffffff;
+
   border: 1px solid var(--accent-red);
+
   font-size: 1.35rem;
   font-weight: 700;
 }
 
 .btn-eq:hover {
-  background: linear-gradient(180deg, var(--accent-red) 0%, var(--accent-red-dark) 100%);
+  background: linear-gradient(
+    180deg,
+    var(--accent-red) 0%,
+    var(--accent-red-dark) 100%
+  );
 }
 
-/* Footer */
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
 .calc-footer {
   margin-top: 12px;
   text-align: center;
@@ -481,7 +654,10 @@ body {
   font-weight: 600;
 }
 
-/* Mobile Compact Fit */
+/* =========================================================
+   MOBILE COMPACT FIT
+   ========================================================= */
+
 @media (max-width: 390px) {
   .workspace {
     padding: 6px;
@@ -512,7 +688,10 @@ body {
   }
 }
 
-/* Short Landscape Screens */
+/* =========================================================
+   SHORT LANDSCAPE SCREENS
+   ========================================================= */
+
 @media (max-height: 520px) and (orientation: landscape) {
   .workspace {
     align-items: flex-start;
@@ -522,4 +701,4 @@ body {
   .calculator {
     max-width: 440px;
   }
-  }
+}
