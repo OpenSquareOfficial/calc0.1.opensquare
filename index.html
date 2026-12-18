@@ -3,20 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#111214" />
+  <meta name="description" content="Calc 0.1 by Open Square — a scientific calculator designed for precision and simplicity." />
   <title>Open Square — Calc 0.1</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <main class="workspace" aria-label="Open Square Scientific Calculator">
     <section class="calculator" role="application" aria-label="Calc 0.1 Scientific Calculator">
+
       <!-- Header / Brand Plate -->
       <header class="calc-header">
         <div class="brand-block">
+
           <div class="brand-row">
-            <span class="brand-mark" aria-hidden="true"></span>
             <h1 class="brand-name">Open Square</h1>
           </div>
-          <p class="product-name">Calc 0.1</p>
+
+          <div class="product-row">
+            <img
+              src="calc-logo.png"
+              class="brand-logo"
+              alt="Calc 0.1 Logo"
+            />
+            <p class="product-name">Calc 0.1</p>
+          </div>
+
         </div>
 
         <div class="header-controls">
@@ -33,12 +45,14 @@
               <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
               <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
             </svg>
+
             <svg id="soundIconOff" class="hidden" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
               <line x1="23" y1="9" x2="17" y2="15"></line>
               <line x1="17" y1="9" x2="23" y2="15"></line>
             </svg>
           </button>
+
           <div class="solar-strip" aria-hidden="true">
             <span></span><span></span><span></span><span></span>
           </div>
@@ -48,12 +62,14 @@
       <!-- LCD Display -->
       <section class="display-bezel" aria-live="polite">
         <div class="lcd-screen">
+
           <div class="status-bar">
             <div class="status-left">
               <span id="indShift" class="indicator ind-shift">SHIFT</span>
               <span id="indAngle" class="indicator ind-active">DEG</span>
               <span id="indMem" class="indicator">M</span>
             </div>
+
             <div class="status-right">
               <span class="ind-signature">S-V.P.A.M</span>
             </div>
@@ -61,101 +77,121 @@
 
           <div id="expressionDisplay" class="expression-line" tabindex="0" aria-label="Current expression"></div>
           <div id="resultDisplay" class="result-line" aria-label="Result">0</div>
+
         </div>
       </section>
 
       <!-- Function & Scientific Keys -->
       <section class="keypad-sci" aria-label="Scientific functions">
-        <!-- Row 1: Mode & System -->
+
+        <!-- Row 1 -->
         <button type="button" class="btn btn-shift" data-action="shift" aria-label="Shift secondary functions">
           <span class="main-lbl">SHIFT</span>
         </button>
+
         <button type="button" class="btn btn-func" data-action="angle-mode" aria-label="Switch DEG or RAD mode">
           <span class="sec-lbl">RAD</span>
           <span class="main-lbl" id="angleBtnLabel">DEG</span>
         </button>
+
         <button type="button" class="btn btn-func" data-action="mc" data-shift="abs" aria-label="Memory Clear">
           <span class="sec-lbl">|x|</span>
           <span class="main-lbl">MC</span>
         </button>
+
         <button type="button" class="btn btn-func" data-action="mr" data-shift="pi" aria-label="Memory Recall">
           <span class="sec-lbl">&pi;</span>
           <span class="main-lbl">MR</span>
         </button>
+
         <button type="button" class="btn btn-func" data-action="m-plus" data-shift="m-minus" aria-label="Memory Plus, Shift Memory Minus">
           <span class="sec-lbl">M&minus;</span>
           <span class="main-lbl">M+</span>
         </button>
 
-        <!-- Row 2: Roots, Powers, Reciprocal, Factorial -->
+        <!-- Row 2 -->
         <button type="button" class="btn btn-sci" data-action="reciprocal" data-shift="factorial" aria-label="Reciprocal, Shift Factorial">
           <span class="sec-lbl">x!</span>
           <span class="main-lbl">x<sup>&minus;1</sup></span>
         </button>
+
         <button type="button" class="btn btn-sci" data-action="sqrt" data-shift="cbrt" aria-label="Square root, Shift Cube root">
           <span class="sec-lbl"><sup>3</sup>&radic;</span>
           <span class="main-lbl">&radic;</span>
         </button>
+
         <button type="button" class="btn btn-sci" data-action="square" data-shift="cube" aria-label="Square, Shift Cube">
           <span class="sec-lbl">x<sup>3</sup></span>
           <span class="main-lbl">x<sup>2</sup></span>
         </button>
+
         <button type="button" class="btn btn-sci" data-action="power" data-shift="nroot" aria-label="Power x to y, Shift y-th root">
           <span class="sec-lbl"><sup>x</sup>&radic;y</span>
           <span class="main-lbl">x<sup>y</sup></span>
         </button>
+
         <button type="button" class="btn btn-sci" data-action="percent" data-shift="euler" aria-label="Percent, Shift Euler number e">
           <span class="sec-lbl">e</span>
           <span class="main-lbl">%</span>
         </button>
 
-        <!-- Row 3: Logarithms & Exponentials -->
+        <!-- Row 3 -->
         <button type="button" class="btn btn-sci" data-action="log" data-shift="tenpow" aria-label="Log base 10, Shift 10 to x">
           <span class="sec-lbl">10<sup>x</sup></span>
           <span class="main-lbl">log</span>
         </button>
+
         <button type="button" class="btn btn-sci" data-action="ln" data-shift="epow" aria-label="Natural log, Shift e to x">
           <span class="sec-lbl">e<sup>x</sup></span>
           <span class="main-lbl">ln</span>
         </button>
+
         <button type="button" class="btn btn-sci" data-action="sinh" data-shift="cosh" aria-label="Hyperbolic sine, Shift hyperbolic cosine">
           <span class="sec-lbl">cosh</span>
           <span class="main-lbl">sinh</span>
         </button>
+
         <button type="button" class="btn btn-sci" data-action="tanh" data-shift="abs" aria-label="Hyperbolic tangent, Shift absolute value">
           <span class="sec-lbl">Abs</span>
           <span class="main-lbl">tanh</span>
         </button>
+
         <button type="button" class="btn btn-sci" data-action="m-minus" data-shift="mc" aria-label="Memory Minus, Shift Memory Clear">
           <span class="sec-lbl">MC</span>
           <span class="main-lbl">M&minus;</span>
         </button>
 
-        <!-- Row 4: Trig & Parentheses -->
+        <!-- Row 4 -->
         <button type="button" class="btn btn-sci" data-action="sin" data-shift="asin" aria-label="Sine, Shift inverse sine">
           <span class="sec-lbl">sin<sup>&minus;1</sup></span>
           <span class="main-lbl">sin</span>
         </button>
+
         <button type="button" class="btn btn-sci" data-action="cos" data-shift="acos" aria-label="Cosine, Shift inverse cosine">
           <span class="sec-lbl">cos<sup>&minus;1</sup></span>
           <span class="main-lbl">cos</span>
         </button>
+
         <button type="button" class="btn btn-sci" data-action="tan" data-shift="atan" aria-label="Tangent, Shift inverse tangent">
           <span class="sec-lbl">tan<sup>&minus;1</sup></span>
           <span class="main-lbl">tan</span>
         </button>
+
         <button type="button" class="btn btn-sci" data-action="lparen" data-shift="pi" aria-label="Open parenthesis, Shift Pi">
           <span class="sec-lbl">&pi;</span>
           <span class="main-lbl">(</span>
         </button>
+
         <button type="button" class="btn btn-sci" data-action="rparen" data-shift="factorial" aria-label="Close parenthesis, Shift Factorial">
           <span class="sec-lbl">!</span>
           <span class="main-lbl">)</span>
         </button>
+
       </section>
 
       <!-- Main Numeric & Basic Operator Keys -->
       <section class="keypad-main" aria-label="Numeric keypad and operators">
+
         <!-- Row 1 -->
         <button type="button" class="btn btn-num" data-digit="7">7</button>
         <button type="button" class="btn btn-num" data-digit="8">8</button>
@@ -180,21 +216,25 @@
         <!-- Row 4 -->
         <button type="button" class="btn btn-num" data-digit="0">0</button>
         <button type="button" class="btn btn-num" data-action="dot" aria-label="Decimal point">.</button>
+
         <button type="button" class="btn btn-num btn-sm" data-action="negate" data-shift="exp" aria-label="Toggle sign, Shift scientific notation">
           <span class="sec-lbl">EXP</span>
           <span class="main-lbl">&plusmn;</span>
         </button>
+
         <button type="button" class="btn btn-ans" data-action="ans" aria-label="Answer recall">Ans</button>
         <button type="button" class="btn btn-eq" data-action="equals" aria-label="Equals">=</button>
+
       </section>
 
       <!-- Footer Signature -->
       <footer class="calc-footer">
         <span class="signature-text">Build. Innovate. Simplify.</span>
       </footer>
+
     </section>
   </main>
 
   <script src="script.js"></script>
 </body>
-                </html>
+              </html>
